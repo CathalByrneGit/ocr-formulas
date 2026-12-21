@@ -146,3 +146,7 @@ option at this repository's formulas directory and use an ID. The
 catalogue owns the artifact revisions, digests and presets. R implements
 each supported pipeline and checks that the formula supplies its required
 artifact roles. Verify new artifact combinations before marking them reviewed.
+
+## Additional OCR pipelines
+
+See [OCR pipeline trials](model-trials.md) for tested runtimes, pinned bundles and known gaps.
