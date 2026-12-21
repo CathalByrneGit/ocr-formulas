@@ -2,6 +2,10 @@
   "repository": "greasebird/myna-ocr",
   "revision": "cb972d4a26b23913321752586b580e673c678feb",
   "files": {
+    "charlm_C.npz": {
+      "sha256": "d702d03fd1a6699ad5965be4e4f468e40062a597d8bc3c07f52bb16018b1c3a5",
+      "size": 5969258
+    },
     "config.json": {
       "sha256": "7dd891427f5f8bd753d07c76338068584e2b94cec80ca4c1a1575e932cb7e53c",
       "size": 253
@@ -26,9 +30,33 @@
       "sha256": "e085933316e7ac9f29e1dd33e9821d40a644df8e15b14581a8b4417b49c46a5f",
       "size": 11743
     },
+    "inl_gate.npz": {
+      "sha256": "6bd4bd35f35bfea8e014386e20a84ea84f4333ba8bc8df8c874893ef76ff8f7b",
+      "size": 1792
+    },
     "lexicon_L.lx.common150000.flags.npy": {
       "sha256": "cbe0f83739d4bc9a857312f369b4d5d30a5616146dcd93ca27b54ce3847f8c5f",
       "size": 609160
+    },
+    "lexicon_L.lx.common150000.marisa": {
+      "sha256": "07b133aced2c61862a6315074009343c9a719a2597b6c6d1b53c230c7e82a39c",
+      "size": 1180256
+    },
+    "lexicon_L.lx.marisa": {
+      "sha256": "f33c9c5a68b52991f61c78b56e4e86f32f8cac9c30498ecdcb37e1d6fa59d1c0",
+      "size": 1928464
+    },
+    "lexicon_L.lx.words.fc16.npz": {
+      "sha256": "5dd6faee70030cae6efaee7846bd91644fc9e9300a0e94f160d06558f6e530ea",
+      "size": 3558448
+    },
+    "lexicon_W.marisa": {
+      "sha256": "e6b5ab2bee6daa697909d8ebe30ae939747d4542a39e12ba6833b38ce01a1649",
+      "size": 3251264
+    },
+    "lexicon_W.words.fc16.npz": {
+      "sha256": "5fa1df0e98ec3eda38e6056ac93fd46d9aa5a2c97085126e31144b3a4c906e76",
+      "size": 7447864
     },
     "math_cmds.json": {
       "sha256": "3fcb5bcbb033c6d3a9673af97e97ec575988877ae8ea4ba98f228a3642d39557",

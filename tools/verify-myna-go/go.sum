@@ -1,0 +1,6 @@
+github.com/CathalByrneGit/goonnx v0.0.0-20261221142703-c47b3ab86eda h1:ajS1AySlxasenCqNwnTtU5+xbO8bI/MJCgtiRXu+wt4=
+github.com/CathalByrneGit/goonnx v0.0.0-20261221142703-c47b3ab86eda/go.mod h1:yzRlzjf/JwUiyTJuNQNPnTJYx29j9PbcE2X7+ksNjso=
+golang.org/x/sys v0.38.0 h1:3yZWxaJjBmCWXqhN1qh02AkOnCQ1poK6oF+a7xWL6Gc=
+golang.org/x/sys v0.38.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
+google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+google.golang.org/protobuf v1.36.12/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco=

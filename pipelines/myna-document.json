@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "myna-document",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "artifact_lock": "reference/myna-ocr.json",
+  "inputs": [
+    "pdf",
+    "image",
+    "multipage-tiff"
+  ],
+  "output": {
+    "format": "html",
+    "page_index_base": 0
+  },
+  "defaults": {
+    "threads": 1,
+    "max_pages": 0
+  },
+  "implementations": {
+    "upstream-python": {
+      "package": "myna-ocr",
+      "version": "1.0.0",
+      "entrypoint": "myna_ocr.Converter.convert",
+      "verification": "invoice smoke test"
+    }
+  },
+  "stages": [
+    {
+      "id": "page-input",
+      "source": "pipeline.py:Converter.convert,Converter.page_from_pdf,Converter.page_from_image",
+      "behavior": "Read image frames or render PDF pages and inspect the PDF text layer."
+    },
+    {
+      "id": "orientation",
+      "source": "pipeline.py:Converter.orient",
+      "artifacts": [
+        "orient.onnx"
+      ],
+      "behavior": "Orient raster pages using geometric and recognition evidence."
+    },
+    {
+      "id": "text-detection",
+      "source": "pipeline.py:Converter.ocr_segments; detect.py:Detector",
+      "artifacts": [
+        "det.onnx",
+        "refine.onnx"
+      ],
+      "behavior": "Detect and refine line geometry for image regions requiring OCR."
+    },
+    {
+      "id": "text-recognition",
+      "source": "crop.py; route.py:RoutedRecognizer; recognize.py:Recognizer",
+      "artifacts": [
+        "charlm_C.npz",
+        "lexicon_L.lx.common150000.flags.npy",
+        "lexicon_L.lx.common150000.marisa",
+        "lexicon_L.lx.marisa",
+        "lexicon_L.lx.words.fc16.npz",
+        "lexicon_W.marisa",
+        "lexicon_W.words.fc16.npz",
+        "meta.json",
+        "meta_C.json",
+        "meta_C_k.json",
+        "meta_H.json",
+        "meta_W.json",
+        "meta_W_wina.json",
+        "meta_W_winb.json",
+        "meta_W_woth.json",
+        "meta_W_wsea.json",
+        "rec_topk.onnx",
+        "rec_topk_C.onnx",
+        "rec_topk_C_k.onnx",
+        "rec_topk_H.onnx",
+        "rec_topk_W_wina.onnx",
+        "rec_topk_W_winb.onnx",
+        "rec_topk_W_woth.onnx",
+        "rec_topk_W_wsea.onnx",
+        "router.onnx",
+        "router6.onnx",
+        "variant_map.json"
+      ],
+      "behavior": "Prepare ink crops, route by script and apply CTC decoding and available language corrections."
+    },
+    {
+      "id": "math",
+      "source": "pipeline.py:Converter._scan_math_v1_core,Converter._inline_after_layout,Converter._math",
+      "artifacts": [
+        "formdet.onnx",
+        "glyphtree.json",
+        "glyphtree_mt.onnx",
+        "glyphtree_scan.json",
+        "inl_gate.npz",
+        "math_cmds.json",
+        "mathdec.onnx",
+        "mathdet.json",
+        "mathenc.onnx",
+        "mathv1.json"
+      ],
+      "behavior": "Decode formula regions when the page path and gates select them."
+    },
+    {
+      "id": "structure",
+      "source": "pipeline.py:Converter._blocks,Converter._tables,Converter._assemble",
+      "artifacts": [
+        "order.onnx",
+        "tab.onnx",
+        "wordgraph_mt.onnx",
+        "wordgraph_tab.onnx"
+      ],
+      "behavior": "Assemble layout, reading order and table cells. Learned order is conditional."
+    },
+    {
+      "id": "render",
+      "source": "pipeline.py:Converter.convert; render.py",
+      "behavior": "Emit HTML per page; optional PDF marks use the Shrike model.",
+      "artifacts": [
+        "shrike.json"
+      ]
+    }
+  ]
+}

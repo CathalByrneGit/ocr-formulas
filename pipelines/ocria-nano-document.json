@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "id": "ocria-nano-document",
+  "version": "0.1.0",
+  "license": "other",
+  "artifact_lock": "reference/ocria-nano-document.json",
+  "inputs": [
+    "pdf"
+  ],
+  "output": {
+    "format": "markdown"
+  },
+  "defaults": {
+    "ocr_backend": "ocria-nano",
+    "dpi": 250,
+    "max_pages": 1000,
+    "ocr_language": "eng"
+  },
+  "implementations": {
+    "upstream-liteparse": {
+      "version": "2.26.0",
+      "source_revision": "1d7542d827d0adf7c20c2babce4a5ff7703324a8",
+      "entrypoint": "lit parse",
+      "verification": "untested"
+    }
+  },
+  "stages": [
+    {
+      "id": "page-input",
+      "source": "crates/liteparse/src/main.rs:Commands::Parse",
+      "behavior": "Read PDF text and render pages for OCR as required.",
+      "artifacts": []
+    },
+    {
+      "id": "detection",
+      "source": "crates/liteparse/src/ocr/ocria/det.rs:Detector.detect_with_faint",
+      "behavior": "Detect line quads, merge collinear boxes and recover faint lines.",
+      "artifacts": [
+        "det.onnx",
+        "det.meta.json"
+      ]
+    },
+    {
+      "id": "recognition",
+      "source": "crates/liteparse/src/ocr/ocria/rec.rs:Recognizer.read_run",
+      "behavior": "Crop the quads, route script, decode CTC frame IDs and retain word extents.",
+      "artifacts": [
+        "router.onnx",
+        "rec_latin.onnx",
+        "rec_latin.u8.onnx",
+        "rec_latin.charset.json",
+        "rec_latin.meta.json",
+        "rec_cjk.onnx",
+        "rec_cjk.u8.onnx",
+        "rec_cjk.charset.json",
+        "rec_cjk.meta.json",
+        "rec_rtl.onnx",
+        "rec_rtl.u8.onnx",
+        "rec_rtl.charset.json",
+        "rec_rtl.meta.json",
+        "rec_world.onnx",
+        "rec_world.u8.onnx",
+        "rec_world.charset.json",
+        "rec_world.meta.json"
+      ]
+    },
+    {
+      "id": "tables",
+      "source": "crates/liteparse/src/ocr/ocria/package.rs:OCRIA_NANO_FILES",
+      "behavior": "Use LiteParse layout and table assembly with package TableNet assets.",
+      "artifacts": [
+        "tablenet.onnx",
+        "tablenet_axial.bin"
+      ]
+    },
+    {
+      "id": "render",
+      "source": "crates/liteparse/src/main.rs:Commands::Parse",
+      "behavior": "Write Markdown through the LiteParse formatter.",
+      "artifacts": []
+    }
+  ]
+}
