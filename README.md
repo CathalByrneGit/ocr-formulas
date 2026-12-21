@@ -135,3 +135,12 @@ The auto profile includes the complete upstream ONNX file set. Its last
 implementation, ocrformulas 0.1.4, rerouted upright printed lines and showed
 specialist alternatives, preserving the initial Markdown and layout. The
 original Python result remains the target for future parity work.
+
+## Using a formula from R
+
+Pass the local JSON path to ocrformulas::ocr_install() and
+ocrformulas::ocr_read(model = ...), or point the ocrformulas.catalogue
+option at this repository's formulas directory and use an ID. The
+catalogue owns the artifact revisions, digests and presets. R implements
+each supported pipeline and checks that the formula supplies its required
+artifact roles. Verify new artifact combinations before marking them reviewed.
