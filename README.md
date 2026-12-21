@@ -138,6 +138,8 @@ original Python result remains the target for future parity work.
 
 ## Using a formula from R
 
+See the [R usage guide](r-usage.md) for model inputs, outputs, examples and verification.
+
 Pass the local JSON path to ocrformulas::ocr_install() and
 ocrformulas::ocr_read(model = ...), or point the ocrformulas.catalogue
 option at this repository's formulas directory and use an ID. The
