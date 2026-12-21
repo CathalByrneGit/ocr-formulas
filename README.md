@@ -4,10 +4,15 @@ A language-independent catalogue of immutable model inputs and named operations.
 This repository is the source of truth for which models exist, which files
 they use and how they run. Runtimes read it:
 
-| Runtime | Language | Reads |
-|---|---|---|
-| [ocrformulas](https://github.com/CathalByrneGit/ocrformulas) | R | a bundled snapshot of formulas/ |
-| [OCRKit](https://github.com/CathalByrneGit/ocrkit) | Go | a built-in snapshot, or this repository at a commit via `ocrkit models update` |
+| Runtime | Language | Reads | Pipelines |
+|---|---|---|---|
+| [ocrformulas](https://github.com/CathalByrneGit/ocrformulas) | R, on onnxr | a bundled snapshot of formulas/ | paddle-page-v1, paddle-ctc-v1, rel2-lines-v1, pleias-linenet-v1, pleias-hw-v1, pleias-math-v1 |
+| [OCRKit](https://github.com/CathalByrneGit/ocrkit) | Go, on goonnx | a built-in snapshot, or this repository at a commit via `ocrkit models update` | paddle-page-v1 |
+
+No runtime offers pleias-printed-v1 or pleias-auto-v1 at present. OCRKit's
+layout/pleias package implements the printed engine but does not read
+these formulas yet; ocrformulas used to reach it through a Go bridge and
+dropped it in 0.1.5 to stay pure R.
 
 A formula ID means the same files and the same pipeline in every runtime,
 so two runtimes reading one formula return the same lines. All formulas are
@@ -114,9 +119,9 @@ manifest defaults and SHA-256 digests of the 60 upstream files under
 onnx/ and pleias_ocr/. It is a development reference, outside the executable
 formula directory. Model weights and upstream Python source stay upstream.
 
-These profiles use fixed artifact sets, keyed by filename stem. The R
-runtime requires the package's pinned source and hashes. The threshold is
-for review only. All are experimental.
+These profiles use fixed artifact sets, keyed by filename stem. A runtime
+requires its own pinned copy of the formula's files and hashes. The
+threshold is for review only. All are experimental.
 
 | Pipeline | Input | Result |
 |---|---|---|
@@ -126,7 +131,7 @@ for review only. All are experimental.
 | pleias-math-v1 | Prepared 96 px high crop | Greedy Math1D v2 text, token IDs and confidence |
 | pleias-auto-v1 | Image or rendered PDF | Printed results plus second-pass specialist suggestions |
 
-The auto profile includes the complete upstream ONNX file set. The execution
-order differs. The R client reroutes upright printed lines and shows
-specialist alternatives, preserving the initial Markdown and layout.
-The original Python result remains the target for future parity work.
+The auto profile includes the complete upstream ONNX file set. Its last
+implementation, ocrformulas 0.1.4, rerouted upright printed lines and showed
+specialist alternatives, preserving the initial Markdown and layout. The
+original Python result remains the target for future parity work.

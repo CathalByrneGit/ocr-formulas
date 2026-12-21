@@ -112,3 +112,11 @@ detector settings. Linux x86-64, Go 1.27.5, goonnx b854f15, R 4.3.3.
   confidence to 17 significant digits.
 * Not checked: ONNX Runtime, through the real onnxr package, against
   goonnx; non-Latin pages; PDFs.
+
+## ocrformulas 0.1.5 drops the Go bridge
+
+ocrformulas no longer builds or loads OCRKit's Go engine, so it no longer
+runs pleias-printed or pleias-auto; the results recorded above for those
+profiles describe ocrformulas 0.1.3 and 0.1.4. Its other profiles are
+unchanged. The package tests pass, and tools/paddle-parity still finds
+ppocr-v6-tiny identical in R and OCRKit on invoice.png and nested.png.
