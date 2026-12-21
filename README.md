@@ -1,7 +1,8 @@
 # OCR formulas
 
 A language-independent catalogue of immutable model inputs and named operations.
-Both initial formulas are experimental. R is the first consumer. OCRKit is
+Both initial formulas are experimental. R is the first consumer, in the
+[ocrformulas](https://github.com/CathalByrneGit/ocrformulas) package. OCRKit is
 the reference for Pleias and model pins. Go does not yet read these files.
 
 ## Contract v1
