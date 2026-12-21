@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "pleias-document",
+  "version": "0.1.0",
+  "license": "MIT",
+  "artifact_lock": "reference/pleias-document.json",
+  "inputs": [
+    "image"
+  ],
+  "output": {
+    "formats": [
+      "markdown",
+      "json"
+    ]
+  },
+  "defaults": {
+    "threads": 2,
+    "device": "cpu",
+    "include_furniture": false,
+    "script": "auto",
+    "handwriting": "auto",
+    "single_line": "auto"
+  },
+  "implementations": {
+    "upstream-python": {
+      "source_revision": "c156e83be3c54dd39a61e2645a4c7bdc9a6da2c3",
+      "entrypoint": "pleias_ocr.PleiasOCR.predict_file",
+      "verification": "invoice smoke test"
+    }
+  },
+  "stages": [
+    {
+      "id": "page-input",
+      "source": "engine.py:PleiasOCR.predict_file",
+      "behavior": "Decode one image as grayscale.",
+      "artifacts": []
+    },
+    {
+      "id": "orientation-detection",
+      "source": "engine.py:PleiasOCR.predict_image; det.py:detect_page",
+      "behavior": "Estimate page orientation and detect lines and regions. Short strips follow the single-line guard.",
+      "artifacts": [
+        "onnx/orient2_page.onnx",
+        "onnx/orient2_line.onnx",
+        "onnx/det.onnx"
+      ]
+    },
+    {
+      "id": "script-routing",
+      "source": "route.py:UnifiedRouterV2.route",
+      "behavior": "Route script, maths and handwriting and filter non-text lines.",
+      "artifacts": [
+        "onnx/route_v2_enc.onnx",
+        "onnx/route_v2_page.onnx"
+      ]
+    },
+    {
+      "id": "recognition",
+      "source": "rec.py:TextRecognizer.read_page",
+      "behavior": "Decode printed scripts and conditionally segment and recognise handwriting.",
+      "artifacts": [
+        "onnx/rec_base.onnx",
+        "onnx/rec_cjk.onnx",
+        "onnx/rec_rtl.onnx",
+        "onnx/rec_world.onnx",
+        "onnx/linenet_v4.onnx",
+        "onnx/rec_hw_latin.onnx",
+        "onnx/vocabs.json"
+      ]
+    },
+    {
+      "id": "math",
+      "source": "math1d.py:Math1DReader.apply",
+      "behavior": "Decode selected mathematical lines with pregate, acceptance and prose splicing.",
+      "artifacts": [
+        "onnx/math1d_v2_enc.onnx",
+        "onnx/math1d_v2_dec_step_kv.onnx",
+        "onnx/math1d_v2_config.json",
+        "onnx/math1d_v2_vocab.json",
+        "onnx/pregate_v0.json",
+        "onnx/accept_v2.json"
+      ]
+    },
+    {
+      "id": "layout",
+      "source": "layout.py:assemble_page",
+      "behavior": "Use relation logits to construct reading order, document elements and structured tables.",
+      "artifacts": [
+        "onnx/rel2.onnx",
+        "onnx/rel2_gemb.npy"
+      ]
+    },
+    {
+      "id": "render",
+      "source": "engine.py:PleiasOCR.predict_file",
+      "behavior": "Return Markdown and structured page JSON.",
+      "artifacts": []
+    }
+  ]
+}

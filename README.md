@@ -150,3 +150,17 @@ artifact roles. Verify new artifact combinations before marking them reviewed.
 ## Additional OCR pipelines
 
 See [OCR pipeline trials](model-trials.md) for tested runtimes, pinned bundles and known gaps.
+
+## Investigating a model
+
+Use the [OCR model to formula skill](.agents/skills/ocr-model-to-formula/SKILL.md) to trace upstream inference code, define artifact roles, and verify a runnable formula.
+
+## Whole-document formulas
+
+See [Myna document OCR](pipelines/myna-document.json) for the full pipeline contract and [model trials](model-trials.md#myna-whole-document-profile) for its verified upstream adapter.
+
+The catalogue also contains whole-document profiles for
+[Pleias-OCR](pipelines/pleias-document.json),
+[Pleias-OCR-Extended](pipelines/pleias-extended-document.json), and
+[OCRia-nano](pipelines/ocria-nano-document.json). See
+[verification and adapter commands](model-trials.md#whole-document-pleias-and-ocria-profiles).
