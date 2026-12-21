@@ -90,3 +90,25 @@ Linux x86-64, Go 1.27.5, R 4.3.3. Not rerun on R 4.5.0 or ONNX Runtime.
 pleias-tables 0.1.1 moves from revision 62cdc1b to c156e83, matching the
 other Pleias formulas. rel2.onnx and rel2_gemb.npy at c156e83 have the
 recorded SHA-256 values, so its results are unchanged.
+
+## OCRKit runs paddle-page-v1, 2026-12-21
+
+OCRKit now reads its model list from this repository and runs the 18
+PaddleOCR formulas with paddle-page-v1, step for step, in place of its own
+detector settings. Linux x86-64, Go 1.27.5, goonnx b854f15, R 4.3.3.
+
+* Review pages (OCRKit models/testdata/review, 29 known strings on two
+  invoices), default settings: every Latin-capable formula read 29/29
+  except ppocr-v5-server, 28/29: it reads the euro sign of
+  "Total Due: €203.57" as a pound sign. These scores are in
+  verification/ocrkit.json. The other ten v3 languages are not scored, as
+  the pages are Latin script.
+* R and Go agree line for line. ocrformulas' tools/paddle-parity runs R's
+  paddle-page-v1 with its networks on goonnx (through a test-only onnxr
+  stand-in) and OCRKit's on the same images. For ppocr-v3-english (.txt
+  characters), ppocr-v5-mobile and ppocr-v5-latin (.yml characters) and
+  ppocr-v6-tiny on invoice.png, nested.png and fixtures/line.png, all 56
+  lines per model had the same text, the same boxes and the same
+  confidence to 17 significant digits.
+* Not checked: ONNX Runtime, through the real onnxr package, against
+  goonnx; non-Latin pages; PDFs.

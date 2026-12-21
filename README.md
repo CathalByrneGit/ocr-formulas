@@ -1,20 +1,38 @@
 # OCR formulas
 
 A language-independent catalogue of immutable model inputs and named operations.
-Both initial formulas are experimental. R is the first consumer, in the
-[ocrformulas](https://github.com/CathalByrneGit/ocrformulas) package. OCRKit is
-the reference for Pleias and model pins. Go does not yet read these files.
+This repository is the source of truth for which models exist, which files
+they use and how they run. Runtimes read it:
 
-## Contract v1
+| Runtime | Language | Reads |
+|---|---|---|
+| [ocrformulas](https://github.com/CathalByrneGit/ocrformulas) | R | a bundled snapshot of formulas/ |
+| [OCRKit](https://github.com/CathalByrneGit/ocrkit) | Go | a built-in snapshot, or this repository at a commit via `ocrkit models update` |
 
-Read formulas/<id>.json as UTF-8. Reject duplicate keys, unknown fields,
-unknown pipelines and unsupported schema versions. IDs and preset names
+A formula ID means the same files and the same pipeline in every runtime,
+so two runtimes reading one formula return the same lines. All formulas are
+experimental.
+
+## Contract
+
+Read formulas/<id>.json as UTF-8. Reject duplicate keys, unknown fields
+and unsupported schema versions. A runtime lists only formulas whose pipeline
+it implements, and refuses to load any other. IDs and preset names
 match [a-z][a-z0-9-]*. Version is a numeric major.minor.patch. Each preset
 has one threshold strictly between zero and one. Require default.
 The license describes model assets. Check upstream terms before redistribution.
 Fetch each artifact from https://huggingface.co/{repository}/resolve/{revision}/{path}
 with a full Git commit and verify the SHA-256 before use. Configuration
 contains data only. Never evaluate scripts or dynamically import operations.
+
+Schema 1 has the fields schema, id, version, license, repository, revision,
+pipeline, artifacts and presets. Schema 2 adds two optional parts:
+
+* display: strings shown to people, family (required) and any of variant,
+  languages and note. Display text never changes behaviour.
+* size: on any artifact, its length in bytes, checked along with the hash.
+
+Runtimes accept both schemas.
 
 * rel2-lines-v1 uses network and glyphs. Sort by rounded vertical centre
   divided by eight, then left edge. Compute 18 geometric/text features and
@@ -26,8 +44,15 @@ contains data only. Never evaluate scripts or dynamically import operations.
 * paddle-ctc-v1 uses network and config. Take one line, composite on white,
   nearest resize to height 48 preserving aspect, ceil width, right-pad
   normalised BGR values [-1,1] with zeros to at least 320 pixels. Use NCHW.
-  Collapse repeated argmax indices before removing blank zero. Append space
-  to the config alphabet. Flag mean selected probability below threshold.
+  Collapse repeated argmax indices (first maximum on ties) before removing
+  blank zero. Confidence is the mean probability of the kept indices, zero
+  when none. Reject lines wider than 3200 after resizing. Flag confidence
+  below threshold. The alphabet is blank, the config's classes, then space.
+  The config is a PaddleOCR inference.yml or dictionary .txt. In the .yml,
+  classes are the "  - " entries after the single character_dict: line, with
+  one layer of single quotes removed and '' read as '. In the .txt, each line
+  is one class, kept as written, ignoring one trailing newline and carriage
+  returns. A class may be several code points, such as a flag emoji.
 
 ## Contributing
 
@@ -40,6 +65,10 @@ contains data only. Never evaluate scripts or dynamically import operations.
 4. Record runtime, platform, preset, fixture coverage and failures in verification.md.
    A successful load alone does not establish accuracy. Keep verification
    claims separate from contributor-controlled model settings.
+5. Runtimes keep machine-readable claims in verification/<runtime>.json:
+   per formula ID, the reviewed version, the date, the review score ("N/M"
+   expected strings found, or null when not scored) and a note. OCRKit only
+   offers formulas listed in verification/ocrkit.json at their current version.
 
 The four JSON fixtures and adapted algorithms originate in CathalByrneGit/ocrkit
 commit 34b434e494cdd8d94d42962a9d804d130d804cd0, layout/pleias (MIT, see LICENSE).
@@ -50,12 +79,30 @@ Weights remain upstream.
 
 The paddle-page-v1 profile adds a detector artifact with its own required
 repository and revision. These override the formula source for that file
-only. Reuse paddle-ctc-v1 for line crops. Render PDFs at 150 DPI. Resize
-to a maximum side of 1280 and round dimensions to multiples of 32. Normalise
-BGR channels by means (0.485,0.456,0.406) and SDs (0.229,0.224,0.225).
-Group 8-connected pixels above 0.3. Keep boxes at least 3 by 3 with mean
-score at least 0.5. Expand by 1.5 times area divided by perimeter and clip
-to page bounds. The preset threshold applies to recognition review only.
+only. Reuse paddle-ctc-v1 for line crops. Render PDFs at 150 DPI.
+Coordinates below count pixels from zero, with exclusive right and bottom
+edges. Rounding is to the nearest integer, halves to even.
+
+1. Scale = min(1, 1280 / longest side). Each detector dimension is
+   max(32, 32 * round(side * scale / 32)). Sample nearest pixels: output
+   index i reads input floor((i + 0.5) * input / output).
+2. Feed BGR values in [0,1], less means (0.485,0.456,0.406), divided by
+   SDs (0.229,0.224,0.225), as NCHW. Use output channel 0 as probability.
+3. Find 8-connected components of probability above 0.3. For each, take its
+   bounding box [x0,x1) by [y0,y1) on the map, w by h. Drop it if w or h is
+   under 3, or if mean probability over the whole box is under 0.5.
+4. Pad = 1.5 * w * h / (2 * (w + h)). The box (x0 - pad, y0 - pad,
+   x1 + pad, y1 + pad) is scaled by page width over map width and page
+   height over map height, rounded, and clipped to the page.
+5. Read each crop with paddle-ctc-v1.
+6. Order lines by vertical centre. A line starts a new row when its centre
+   is more than 0.45 times its height below the first centre of the
+   current row. Equal centres keep the row. Within rows, order by left
+   edge, then top, right and bottom edges.
+
+The preset threshold applies to recognition review only.
+Runtimes may expose the numbers in steps 1, 3 and 4 as settings; their
+defaults are the values above, and changing one leaves the pipeline.
 
 Invoice fixtures come from models/testdata/review in the same OCRKit
 commit and under the same MIT licence as the Pleias fixtures.
