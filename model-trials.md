@@ -140,3 +140,21 @@ python tools/run-ocria-pipeline.py pipelines/ocria-nano-document.json models-roo
 
 These contracts are shared data for future R and Go implementations. This
 verification covers the upstream adapters shown above.
+
+## Native Pleias upright page
+
+The [upright-page formula](formulas/pleias-upright-page.json) runs onnxr
+from R. DetFast uses the manifest's first-pass canvas and detection
+threshold. The R implementation uses bilinear image scaling, axis-aligned
+distance-decoded boxes and padded rectangular crops. It reads all crops
+with the base printed recogniser and groups the resulting lines with rel2
+geometry and glyph features. The formula threshold controls recognition
+review flags.
+
+All twelve cells on the invoice fixture matched the upstream table text,
+rows and columns on both the original PNG and an image-only PDF created
+from it. Run `source("tools/verify-pleias-upright.R")` from the catalogue root
+after installing the formula's artifacts. This checks the table, not full
+document parity. Orientation, quad crops, adaptive detection, script routing,
+handwriting, maths, region layout and Markdown generation are outside this
+initial profile. Go support has not been tested for this profile.
