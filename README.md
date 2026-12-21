@@ -44,3 +44,17 @@ The four JSON fixtures and adapted algorithms originate in CathalByrneGit/ocrkit
 commit 34b434e494cdd8d94d42962a9d804d130d804cd0, layout/pleias (MIT, see LICENSE).
 line.png is a generated DejaVu Sans sample reading Invoice 12345.
 Weights remain upstream.
+
+## Full-page detection
+
+The paddle-page-v1 profile adds a detector artifact with its own required
+repository and revision. These override the formula source for that file
+only. Reuse paddle-ctc-v1 for line crops. Render PDFs at 150 DPI. Resize
+to a maximum side of 1280 and round dimensions to multiples of 32. Normalise
+BGR channels by means (0.485,0.456,0.406) and SDs (0.229,0.224,0.225).
+Group 8-connected pixels above 0.3. Keep boxes at least 3 by 3 with mean
+score at least 0.5. Expand by 1.5 times area divided by perimeter and clip
+to page bounds. The preset threshold applies to recognition review only.
+
+Invoice fixtures come from models/testdata/review in the same OCRKit
+commit and under the same MIT licence as the Pleias fixtures.

@@ -31,3 +31,13 @@ reference line membership, rows and columns. On spanning.json the inferred
 row and column spans also match the reference for all 17 lines. This is
 a regression test on a known case. Wider spans and mixed layouts remain
 unverified. Raw span predictions are unchanged.
+
+## R reader 0.1.2, ppocr-v5-english
+
+Default preset, offline CPU, same Linux test environment. All 14 invoice
+and 15 nested invoice target strings were found as exact, case-sensitive
+substrings of individual lines. The same 29 targets passed after embedding
+the images into a two-page PDF without a text layer and reading pages in
+reverse order. The test checks page numbers and bounding box bounds.
+These are the same two synthetic documents in two formats. The test does
+not measure false positives, overall word accuracy or box alignment.
