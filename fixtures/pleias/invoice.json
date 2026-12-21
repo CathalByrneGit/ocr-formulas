@@ -1,0 +1,660 @@
+{
+  "markdown": "INVOICE\n\nInvoice Number: INV-2026-0042\n\nDate: 12/03/2026 Due Date: 01/02/2027\n\nBill to:\n\nAcme Widgets Ltd 12 Harbour Road, Dublin accounts@acme.example\n\n<table><thead><tr><th>SKU</th><th>Description</th><th>Qty</th><th>Amount</th></tr></thead><tbody><tr><td>A-100</td><td>Steel bracket</td><td>4</td><td>\u20ac120.00</td></tr><tr><td>B-220</td><td>Hinge set</td><td>2</td><td>\u20ac45.50</td></tr></tbody></table>\n\nSubtotal: \u20ac165.50\n\nVAT: \u20ac38.07\n\nTotal Due: \u20ac203.57\n",
+  "elements": [
+    {
+      "id": "e0",
+      "bbox": [
+        44,
+        39,
+        229,
+        83
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "INVOICE",
+      "lines": [
+        {
+          "bbox": [
+            44,
+            39,
+            229,
+            83
+          ],
+          "quad": [
+            [
+              44,
+              41
+            ],
+            [
+              229,
+              39
+            ],
+            [
+              229,
+              81
+            ],
+            [
+              44,
+              83
+            ]
+          ],
+          "text": "INVOICE",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "bbox": [
+        51,
+        102,
+        347,
+        122
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Invoice Number: INV-2026-0042",
+      "lines": [
+        {
+          "bbox": [
+            51,
+            102,
+            347,
+            122
+          ],
+          "quad": [
+            [
+              51,
+              103
+            ],
+            [
+              347,
+              102
+            ],
+            [
+              347,
+              121
+            ],
+            [
+              51,
+              122
+            ]
+          ],
+          "text": "Invoice Number: INV-2026-0042",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "bbox": [
+        49,
+        122,
+        259,
+        161
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Date: 12/03/2026\nDue Date: 01/02/2027",
+      "lines": [
+        {
+          "bbox": [
+            49,
+            122,
+            214,
+            141
+          ],
+          "quad": [
+            [
+              49,
+              123
+            ],
+            [
+              214,
+              122
+            ],
+            [
+              214,
+              140
+            ],
+            [
+              49,
+              141
+            ]
+          ],
+          "text": "Date: 12/03/2026",
+          "src": "rec"
+        },
+        {
+          "bbox": [
+            51,
+            140,
+            259,
+            161
+          ],
+          "quad": [
+            [
+              51,
+              142
+            ],
+            [
+              259,
+              140
+            ],
+            [
+              259,
+              159
+            ],
+            [
+              51,
+              161
+            ]
+          ],
+          "text": "Due Date: 01/02/2027",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "bbox": [
+        51,
+        175,
+        121,
+        197
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Bill to:",
+      "lines": [
+        {
+          "bbox": [
+            51,
+            175,
+            121,
+            197
+          ],
+          "quad": [
+            [
+              51,
+              175
+            ],
+            [
+              121,
+              177
+            ],
+            [
+              121,
+              197
+            ],
+            [
+              51,
+              195
+            ]
+          ],
+          "text": "Bill to:",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "bbox": [
+        49,
+        195,
+        290,
+        253
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Acme Widgets Ltd\n12 Harbour Road, Dublin\naccounts@acme.example",
+      "lines": [
+        {
+          "bbox": [
+            49,
+            195,
+            225,
+            215
+          ],
+          "quad": [
+            [
+              49,
+              195
+            ],
+            [
+              225,
+              196
+            ],
+            [
+              225,
+              215
+            ],
+            [
+              49,
+              215
+            ]
+          ],
+          "text": "Acme Widgets Ltd",
+          "src": "rec"
+        },
+        {
+          "bbox": [
+            49,
+            215,
+            282,
+            234
+          ],
+          "quad": [
+            [
+              49,
+              215
+            ],
+            [
+              282,
+              215
+            ],
+            [
+              282,
+              234
+            ],
+            [
+              49,
+              234
+            ]
+          ],
+          "text": "12 Harbour Road, Dublin",
+          "src": "rec"
+        },
+        {
+          "bbox": [
+            51,
+            234,
+            290,
+            253
+          ],
+          "quad": [
+            [
+              51,
+              234
+            ],
+            [
+              290,
+              234
+            ],
+            [
+              290,
+              253
+            ],
+            [
+              51,
+              253
+            ]
+          ],
+          "text": "accounts@acme.example",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "bbox": [
+        59,
+        276,
+        868,
+        361
+      ],
+      "ink": "printed",
+      "type": "table",
+      "text": "SKU\nDescription\nQty\nAmount\nA-100\nSteel bracket\n4\n\u20ac120.00\nB-220\nHinge set\n2\n\u20ac45.50",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "SKU",
+          "lines": [
+            0
+          ],
+          "bbox": [
+            124,
+            276,
+            170,
+            295
+          ],
+          "is_header": true,
+          "empty": false
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Description",
+          "lines": [
+            1
+          ],
+          "bbox": [
+            353,
+            276,
+            462,
+            296
+          ],
+          "is_header": true,
+          "empty": false
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Qty",
+          "lines": [
+            2
+          ],
+          "bbox": [
+            624,
+            277,
+            662,
+            298
+          ],
+          "is_header": true,
+          "empty": false
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Amount",
+          "lines": [
+            3
+          ],
+          "bbox": [
+            791,
+            278,
+            868,
+            295
+          ],
+          "is_header": true,
+          "empty": false
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "A-100",
+          "lines": [
+            4
+          ],
+          "bbox": [
+            59,
+            309,
+            118,
+            327
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Steel bracket",
+          "lines": [
+            5
+          ],
+          "bbox": [
+            244,
+            309,
+            358,
+            327
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "4",
+          "lines": [
+            6
+          ],
+          "bbox": [
+            580,
+            309,
+            599,
+            327
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "\u20ac120.00",
+          "lines": [
+            7
+          ],
+          "bbox": [
+            715,
+            308,
+            790,
+            327
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "B-220",
+          "lines": [
+            8
+          ],
+          "bbox": [
+            59,
+            340,
+            118,
+            359
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Hinge set",
+          "lines": [
+            9
+          ],
+          "bbox": [
+            244,
+            341,
+            329,
+            360
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "2",
+          "lines": [
+            10
+          ],
+          "bbox": [
+            581,
+            341,
+            599,
+            361
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "\u20ac45.50",
+          "lines": [
+            11
+          ],
+          "bbox": [
+            715,
+            340,
+            779,
+            358
+          ],
+          "is_header": false,
+          "empty": false
+        }
+      ],
+      "n_rows": 3,
+      "n_cols": 4,
+      "header_rows": 1,
+      "has_header_row": true,
+      "grid_ok": true
+    },
+    {
+      "id": "e6",
+      "bbox": [
+        51,
+        382,
+        217,
+        401
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Subtotal: \u20ac165.50",
+      "lines": [
+        {
+          "bbox": [
+            51,
+            382,
+            217,
+            401
+          ],
+          "quad": [
+            [
+              51,
+              382
+            ],
+            [
+              217,
+              382
+            ],
+            [
+              217,
+              401
+            ],
+            [
+              51,
+              401
+            ]
+          ],
+          "text": "Subtotal: \u20ac165.50",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e7",
+      "bbox": [
+        49,
+        400,
+        167,
+        420
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "VAT: \u20ac38.07",
+      "lines": [
+        {
+          "bbox": [
+            49,
+            400,
+            167,
+            420
+          ],
+          "quad": [
+            [
+              49,
+              402
+            ],
+            [
+              167,
+              400
+            ],
+            [
+              167,
+              419
+            ],
+            [
+              49,
+              420
+            ]
+          ],
+          "text": "VAT: \u20ac38.07",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "bbox": [
+        48,
+        419,
+        235,
+        440
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Total Due: \u20ac203.57",
+      "lines": [
+        {
+          "bbox": [
+            48,
+            419,
+            235,
+            440
+          ],
+          "quad": [
+            [
+              48,
+              420
+            ],
+            [
+              235,
+              419
+            ],
+            [
+              235,
+              439
+            ],
+            [
+              48,
+              440
+            ]
+          ],
+          "text": "Total Due: \u20ac203.57",
+          "src": "rec"
+        }
+      ]
+    }
+  ]
+}

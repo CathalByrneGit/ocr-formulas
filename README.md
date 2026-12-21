@@ -58,3 +58,27 @@ to page bounds. The preset threshold applies to recognition review only.
 
 Invoice fixtures come from models/testdata/review in the same OCRKit
 commit and under the same MIT licence as the Pleias fixtures.
+
+## Pleias reference and native profiles
+
+reference/pleias.json locks macrox's PleIAs/Pleias-OCR revision, original
+manifest defaults and SHA-256 digests of the 60 upstream files under
+onnx/ and pleias_ocr/. It is a development reference, outside the executable
+formula directory. Model weights and upstream Python source stay upstream.
+
+These profiles use fixed artifact sets, keyed by filename stem. The R
+runtime requires the package's pinned source and hashes. The threshold is
+for review only. All are experimental.
+
+| Pipeline | Input | Result |
+|---|---|---|
+| pleias-printed-v1 | Image or rendered PDF | OCRKit printed text, layout, Markdown and cells |
+| pleias-linenet-v1 | Image or rendered PDF | Latin handwriting lines from LineNet boxes |
+| pleias-hw-v1 | Prepared 64 px high crop | Latin CTC transcription |
+| pleias-math-v1 | Prepared 96 px high crop | Greedy Math1D v2 text, token IDs and confidence |
+| pleias-auto-v1 | Image or rendered PDF | Printed results plus second-pass specialist suggestions |
+
+The auto profile includes the complete upstream ONNX file set. The execution
+order differs. The R client reroutes upright printed lines and shows
+specialist alternatives, preserving the initial Markdown and layout.
+The original Python result remains the target for future parity work.

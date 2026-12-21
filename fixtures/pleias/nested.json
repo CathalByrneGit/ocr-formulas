@@ -1,0 +1,584 @@
+{
+  "markdown": "INVOICE\n\nInvoice No: INV-2026-118\n\nDate: 04/11/2026\n\nBill To: Ship To::\n\nAcme Ltd 1 Main Street Dublin D02 X285 billing@acme.example Phone: +353 21 555 0101 Beta Warehousing 9 Dock Road Cork T12 AB34\n\nNorthwind Supplies Ltd sales@northwind.example\n\nTotal: $\\mathtt{\\$183.40\n\n<table><thead><tr><th>SKU</th><th>Description</th><th>Qty</th><th>Amount</th></tr></thead><tbody><tr><td>A-100</td><td>Steel bracket</td><td>4</td><td>$\\$48.00$</td></tr><tr><td>B-220</td><td>Hinge set</td><td>10</td><td>$125.50</td></tr><tr><td>C-310</td><td>Wall anchor pack</td><td>2</td><td>$9.90</td></tr></tbody></table>\n",
+  "elements": [
+    {
+      "id": "e0",
+      "bbox": [
+        47,
+        43,
+        218,
+        89
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "INVOICE",
+      "lines": [
+        {
+          "bbox": [
+            47,
+            43,
+            218,
+            89
+          ],
+          "quad": [
+            [
+              47,
+              46
+            ],
+            [
+              218,
+              43
+            ],
+            [
+              218,
+              87
+            ],
+            [
+              47,
+              89
+            ]
+          ],
+          "text": "INVOICE",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "bbox": [
+        49,
+        99,
+        277,
+        120
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Invoice No: INV-2026-118",
+      "lines": [
+        {
+          "bbox": [
+            49,
+            99,
+            277,
+            120
+          ],
+          "quad": [
+            [
+              49,
+              99
+            ],
+            [
+              277,
+              99
+            ],
+            [
+              277,
+              120
+            ],
+            [
+              49,
+              120
+            ]
+          ],
+          "text": "Invoice No: INV-2026-118",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "bbox": [
+        51,
+        119,
+        204,
+        140
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Date: 04/11/2026",
+      "lines": [
+        {
+          "bbox": [
+            51,
+            119,
+            204,
+            140
+          ],
+          "quad": [
+            [
+              51,
+              120
+            ],
+            [
+              204,
+              119
+            ],
+            [
+              204,
+              139
+            ],
+            [
+              51,
+              140
+            ]
+          ],
+          "text": "Date: 04/11/2026",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "bbox": [
+        49,
+        174,
+        459,
+        197
+      ],
+      "ink": "printed",
+      "type": "field",
+      "label": "Bill To:\nShip To:",
+      "value": "",
+      "text": "Bill To:\nShip To:: "
+    },
+    {
+      "id": "e4",
+      "bbox": [
+        49,
+        196,
+        603,
+        277
+      ],
+      "ink": "printed",
+      "type": "field",
+      "label": "",
+      "value": "Acme Ltd\n1 Main Street\nDublin D02 X285\nbilling@acme.example\nPhone: +353 21 555 0101\nBeta Warehousing\n9 Dock Road\nCork T12 AB34",
+      "text": "Acme Ltd\n1 Main Street\nDublin D02 X285\nbilling@acme.example\nPhone: +353 21 555 0101\nBeta Warehousing\n9 Dock Road\nCork T12 AB34",
+      "value_bbox": [
+        49,
+        196,
+        603,
+        277
+      ]
+    },
+    {
+      "id": "e5",
+      "bbox": [
+        721,
+        46,
+        954,
+        87
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Northwind Supplies Ltd\nsales@northwind.example",
+      "lines": [
+        {
+          "bbox": [
+            721,
+            46,
+            943,
+            68
+          ],
+          "quad": [
+            [
+              721,
+              46
+            ],
+            [
+              943,
+              48
+            ],
+            [
+              943,
+              68
+            ],
+            [
+              721,
+              67
+            ]
+          ],
+          "text": "Northwind Supplies Ltd",
+          "src": "rec"
+        },
+        {
+          "bbox": [
+            721,
+            68,
+            954,
+            87
+          ],
+          "quad": [
+            [
+              721,
+              68
+            ],
+            [
+              954,
+              68
+            ],
+            [
+              954,
+              87
+            ],
+            [
+              721,
+              87
+            ]
+          ],
+          "text": "sales@northwind.example",
+          "src": "rec"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "bbox": [
+        820,
+        477,
+        954,
+        497
+      ],
+      "ink": "printed",
+      "type": "paragraph",
+      "text": "Total: $\\mathtt{\\$183.40$",
+      "lines": [
+        {
+          "bbox": [
+            820,
+            477,
+            954,
+            497
+          ],
+          "quad": [
+            [
+              820,
+              477
+            ],
+            [
+              954,
+              477
+            ],
+            [
+              954,
+              497
+            ],
+            [
+              820,
+              497
+            ]
+          ],
+          "text": "Total: $\\mathtt{\\$183.40$",
+          "src": "fl"
+        }
+      ]
+    },
+    {
+      "id": "e7",
+      "bbox": [
+        59,
+        320,
+        878,
+        448
+      ],
+      "ink": "printed",
+      "type": "table",
+      "text": "SKU\nDescription\nQty\nAmount\nA-100\nSteel bracket\n4\n$\\$48.00$\nB-220\nHinge set\n10\n$125.50\nC-310\nWall anchor pack\n2\n$9.90",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "SKU",
+          "lines": [
+            0
+          ],
+          "bbox": [
+            117,
+            320,
+            165,
+            340
+          ],
+          "is_header": true,
+          "empty": false
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Description",
+          "lines": [
+            1
+          ],
+          "bbox": [
+            364,
+            320,
+            472,
+            341
+          ],
+          "is_header": true,
+          "empty": false
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Qty",
+          "lines": [
+            2
+          ],
+          "bbox": [
+            650,
+            320,
+            691,
+            344
+          ],
+          "is_header": true,
+          "empty": false
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Amount",
+          "lines": [
+            3
+          ],
+          "bbox": [
+            802,
+            321,
+            878,
+            340
+          ],
+          "is_header": true,
+          "empty": false
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "A-100",
+          "lines": [
+            4
+          ],
+          "bbox": [
+            59,
+            355,
+            118,
+            376
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Steel bracket",
+          "lines": [
+            5
+          ],
+          "bbox": [
+            228,
+            355,
+            345,
+            376
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "4",
+          "lines": [
+            6
+          ],
+          "bbox": [
+            614,
+            355,
+            636,
+            377
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "$\\$48.00$",
+          "lines": [
+            7
+          ],
+          "bbox": [
+            736,
+            355,
+            803,
+            375
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "B-220",
+          "lines": [
+            8
+          ],
+          "bbox": [
+            59,
+            391,
+            118,
+            411
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Hinge set",
+          "lines": [
+            9
+          ],
+          "bbox": [
+            228,
+            390,
+            316,
+            411
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "10",
+          "lines": [
+            10
+          ],
+          "bbox": [
+            614,
+            390,
+            647,
+            412
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "$125.50",
+          "lines": [
+            11
+          ],
+          "bbox": [
+            736,
+            390,
+            811,
+            411
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "C-310",
+          "lines": [
+            12
+          ],
+          "bbox": [
+            59,
+            425,
+            118,
+            446
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "Wall anchor pack",
+          "lines": [
+            13
+          ],
+          "bbox": [
+            228,
+            426,
+            376,
+            446
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "2",
+          "lines": [
+            14
+          ],
+          "bbox": [
+            617,
+            425,
+            636,
+            448
+          ],
+          "is_header": false,
+          "empty": false
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1,
+          "text": "$9.90",
+          "lines": [
+            15
+          ],
+          "bbox": [
+            736,
+            425,
+            792,
+            446
+          ],
+          "is_header": false,
+          "empty": false
+        }
+      ],
+      "n_rows": 4,
+      "n_cols": 4,
+      "header_rows": 1,
+      "has_header_row": true,
+      "grid_ok": true
+    }
+  ]
+}

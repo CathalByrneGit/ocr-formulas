@@ -1,0 +1,46 @@
+{
+  "markdown": "Invoice 12345\n",
+  "elements": [
+    {
+      "id": "e0",
+      "type": "paragraph",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "text": "Invoice 12345",
+      "lines": [
+        {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "quad": [
+            [
+              0,
+              0
+            ],
+            [
+              1000,
+              0
+            ],
+            [
+              1000,
+              1000
+            ],
+            [
+              0,
+              1000
+            ]
+          ],
+          "text": "Invoice 12345"
+        }
+      ],
+      "ink": "printed"
+    }
+  ]
+}
