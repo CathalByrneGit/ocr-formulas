@@ -22,3 +22,12 @@ Manual smoke test only. The report is in macrox.
 Paddle recognised Invoice 12345 exactly on line.png. Mean selected probability
 was 0.974. This single synthetic example does not measure general accuracy.
 Neither pipeline has been verified on other platforms or the strict preset.
+
+## R reader 0.1.1 follow-up
+
+With the same default formula, the reader now separates two-tier headers
+using cell geometry after inference. All four text-only fixtures match
+reference line membership, rows and columns. On spanning.json the inferred
+row and column spans also match the reference for all 17 lines. This is
+a regression test on a known case. Wider spans and mixed layouts remain
+unverified. Raw span predictions are unchanged.
