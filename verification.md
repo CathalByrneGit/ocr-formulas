@@ -120,3 +120,25 @@ runs pleias-printed or pleias-auto; the results recorded above for those
 profiles describe ocrformulas 0.1.3 and 0.1.4. Its other profiles are
 unchanged. The package tests pass, and tools/paddle-parity still finds
 ppocr-v6-tiny identical in R and OCRKit on invoice.png and nested.png.
+
+## OCRKit whole-document profiles, 2026-12-25
+
+Go ports of the four profiles in pipelines/, as OCRKit -model readers.
+Linux x86-64, 4 cores, Go 1.27.5, goonnx 51d06ca, OCRKit 02a4e6a. PDFs are not
+part of any of these comparisons.
+
+* pleias-document: elements and Markdown match the upstream Python on the
+  test pages, including a maths page and three pages read as handwriting.
+* pleias-extended-document: the Korean page read as handwriting matches the
+  upstream Python; the Arabic one matches up to one near-tied character.
+  The Engram pack and the historical-script and music readers are not run.
+* ocria-nano-document: compared with LiteParse on eight pages. Line boxes
+  match but for one line; six pages have the same text on 95% or more of
+  lines, an Arabic table 64% and a maths page 81%. LiteParse's table model
+  and tiling are not ported; OCRKit's layout writes the document.
+* myna-document: compared with myna-ocr 1.0.0 (CPU, default settings) on
+  page images. Seven of eight pages give identical HTML; the Arabic page
+  differs in one paragraph, by two characters. About twice myna-ocr's time
+  per page. The PDF text layer, searchable PDF and overlay output are not
+  ported. The Go port reads OCRKit's own document form, not the profile's
+  HTML, and does not run through tools/run-myna-pipeline.py.

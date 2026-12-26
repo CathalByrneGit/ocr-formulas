@@ -7,7 +7,7 @@ they use and how they run. Runtimes read it:
 | Runtime | Language | Reads | Pipelines |
 |---|---|---|---|
 | [ocrformulas](https://github.com/CathalByrneGit/ocrformulas) | R, on onnxr | a bundled snapshot of formulas/ | paddle-page-v1, paddle-ctc-v1, rel2-lines-v1, pleias-linenet-v1, pleias-hw-v1, pleias-math-v1 |
-| [OCRKit](https://github.com/CathalByrneGit/ocrkit) | Go, on goonnx | a built-in snapshot, or this repository at a commit via `ocrkit models update` | paddle-page-v1 |
+| [OCRKit](https://github.com/CathalByrneGit/ocrkit) | Go, on goonnx | a built-in snapshot, or this repository at a commit via `ocrkit models update` | paddle-page-v1; its own Go ports of the whole-document profiles below |
 
 No runtime offers pleias-printed-v1 or pleias-auto-v1 at present. OCRKit's
 layout/pleias package implements the printed engine but does not read
@@ -164,3 +164,7 @@ The catalogue also contains whole-document profiles for
 [Pleias-OCR-Extended](pipelines/pleias-extended-document.json), and
 [OCRia-nano](pipelines/ocria-nano-document.json). See
 [verification and adapter commands](model-trials.md#whole-document-pleias-and-ocria-profiles).
+
+OCRKit runs all four with `-model <profile id>`; what was compared with the
+upstream code is in [verification.md](verification.md). Its file lists are
+copies of the artifact locks in reference/.
