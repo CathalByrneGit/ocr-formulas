@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "formula": "ppocr-v5-english-line",
+  "steps": [
+    {"op":"resize-nearest", "height":48, "max_width":3200},
+    {"op":"pack-nchw", "channels":"bgr", "scale":2, "offset":-1, "min_width":320},
+    {"op":"onnx-single", "model":"network"},
+    {"op":"ctc-greedy", "dictionary":"config", "append_space":true}
+  ]
+}
