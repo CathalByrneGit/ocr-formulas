@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "invoice_number": {"type":"string","label":["Invoice Number","Invoice No"],"pattern":"^INV-[0-9]{4}-[0-9]+$"},
+    "invoice_date": {"type":"date","label":["Invoice Date","Date"],"format":"%d/%m/%Y"},
+    "customer": {"type":"string","label":"Bill to","position":"below"},
+    "subtotal": {"type":"number","required":false},
+    "vat": {"type":"number","required":false},
+    "total": {"type":"number","label":["Total Due","Total"],"min":0},
+    "items": {
+      "type":"array",
+      "items":{"type":"object","properties":{
+        "sku":{"type":"string"},
+        "description":{"type":"string"},
+        "quantity":{"type":"integer","label":"Qty","min":1},
+        "amount":{"type":"number","min":0}
+      }}
+    }
+  }
+}
