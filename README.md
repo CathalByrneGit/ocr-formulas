@@ -39,6 +39,8 @@ pipeline, artifacts and presets. Schema 2 adds two optional parts:
 
 Runtimes accept both schemas.
 
+The R runtime also supports [schema 3 recipes](recipes/README.md) from version 1.0. These live outside formulas/ so older clients can continue reading that directory.
+
 * rel2-lines-v1 uses network and glyphs. Sort by rounded vertical centre
   divided by eight, then left edge. Compute 18 geometric/text features and
   192 mean glyph dimensions from CRC32 trigrams modulo 4096. Append 16 zeros
