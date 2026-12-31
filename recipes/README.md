@@ -1,38 +1,31 @@
-# Experimental line recipes
+# Experimental schema 3 line recipes
 
-This directory is a design experiment outside the published catalogue.
-The R prototype in tools/recipe-demo.R reads english-line.json. Run it
-from the R package root with the sibling catalogue and cached English
-line model. The acceptance test compares text, confidence and review
-against the existing reader on fixtures/line.png.
+These examples live outside formulas/ to maintain compatibility with older
+runtimes. Use the ocrformulas design/recipes branch. Run tools/recipe-demo.R
+from that package with both models cached. Each recipe copies the pins and
+presets of its reference formula. Check parity whenever updating pins.
 
-A recipe selects an existing immutable formula by ID at the same catalogue
-commit. The formula supplies artifact roles, hashes, presets and license.
-The prototype still uses the legacy formula validator. For independent
-models, a future schema could allow a recipe in place of the pipeline field
-and derive required artifact roles from its steps. Keep schemas 1 and 2
-unchanged. Never run a recipe implicitly for an existing formula ID.
+Schema 3 uses schema 2 metadata, exactly two artifact roles (network and
+config), pipeline recipe-v1 and a required steps array of 1–8 operations.
+Start with RGB pixels in [0,1] and end with a line. Each operation consumes
+the preceding output. Validate all operations before fetching artifacts.
+Only built-in operations are allowed. Never evaluate code from a formula.
 
-## Execution contract
+| Operation | Input → output | Contract |
+|---|---|---|
+| resize-nearest | RGB → RGB | Sample pixel centres at height, round proportional width up, enforce max_width |
+| pack-nchw | RGB → tensor | Reorder channels (rgb or bgr), multiply by scale, add offset, zero pad on right to min_width |
+| onnx-single | tensor → probabilities | Run model with one input, expect [1,time,class] |
+| ctc-greedy | probabilities → line | Prepend blank to dictionary, optionally append space, collapse repeats and omit blanks |
+| pack-ink | RGB → widths | Require grayscale ink of given height and width 8–4096, pad right to multiple and preserve original width |
+| onnx-widths | widths → IDs | Run model with x and widths, return ids, lengths and conf |
+| decode-ids | IDs → line | Read JSON vocabulary from dictionary, collapse repeats, omit blank and emit printable ASCII |
 
-Validate the entire operation list and its parameters before loading models.
-Reject unknown operations, extra fields and incompatible data types. Dispatch
-only to built-in operations. No imports, code strings or filesystem paths.
-A step consumes the preceding value, starting with RGB pixels in [0,1].
+Both decoders average retained probabilities (zero for empty output) and flag
+scores below the preset threshold. Image dimensions in steps are integers
+1–4096 and the padding multiple is 1–64. Use network for model and config
+for dictionary. Compare english-line against ppocr-v5-english-line and
+ink-line against myna-latin-greedy-line.
 
-1. Resize with nearest pixel centres, preserving aspect ratio and rounding
-   width up. Reject widths over the declared limit.
-2. Reorder channels, multiply by scale, add offset, then zero-pad on the
-   right to at least min_width. Pack a batch of one in NCHW order.
-3. Run a single-input, single-output ONNX model producing [1,time,class]
-   probabilities.
-4. Prepend a blank to the dictionary and optionally append a space. Take
-   the first maximum, collapse consecutive repeats, remove blanks and
-   average retained probabilities (zero for empty output). Review below
-   the selected preset threshold.
-
-The document profiles in pipelines/ describe stage behavior and upstream
-implementations. Keep those as references. Next test a second recognizer
-with different preprocessing, then add typed boxes and bounded crop mapping
-for page detection. Require fixture parity before migrating any profile.
-Stateful math decoding and layout grouping need separate operation contracts.
+Page detection, crop mapping, stateful math and layout are future work.
+The stage descriptions in pipelines/ remain reference material.
