@@ -170,3 +170,7 @@ The catalogue also contains whole-document profiles for
 OCRKit runs all four with `-model <profile id>`; what was compared with the
 upstream code is in [verification.md](verification.md). Its file lists are
 copies of the artifact locks in reference/.
+
+## Structured extraction
+
+See [extraction schemas](extraction/README.md) to turn OCR results into typed R records and line items.
